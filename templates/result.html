@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block title %}Analiz Sonucu - Kargo Hata Tespiti{% endblock %}
+
+{% block content %}
+
+<section class="result-section">
+    <div class="result-container">
+
+        <!-- RESULT HEADER -->
+        <div class="result-header">
+            <a href="/" class="back-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M19 12H5M5 12l7 7M5 12l7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Yeni Analiz
+            </a>
+            <div class="result-breadcrumb">
+                <span>Ana Sayfa</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Analiz Sonucu</span>
+            </div>
+        </div>
+
+        <!-- STATUS BANNER -->
+        {% if result.has_defect %}
+        <div class="status-banner status-error">
+            <div class="status-icon status-icon-error">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="12" y1="9" x2="12" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="status-text">
+                <h2>Hasarlı Kutu Tespit Edildi</h2>
+                <p>
+                    {% if result.total_defects == 1 %}
+                        1 adet hasarlı bölge tespit edildi — kargonuzun içeriği zarar görmüş olabilir.
+                    {% else %}
+                        {{ result.total_defects }} adet hasarlı bölge tespit edildi — kargonuzun içeriği zarar görmüş olabilir.
+                    {% endif %}
+                </p>
+            </div>
+            <div class="status-count">
+                <span class="count-num">{{ result.total_defects }}</span>
+                <span class="count-label">Tespit</span>
+            </div>
+        </div>
+        {% else %}
+        <div class="status-banner status-ok">
+            <div class="status-icon status-icon-ok">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div class="status-text">
+                <h2>Hasar Tespit Edilmedi</h2>
+                <p>Kargo kutunuz normal görünüyor, herhangi bir hasar veya deformasyon bulunamadı.</p>
+            </div>
+            <div class="status-count ok">
+                <span class="count-num">✓</span>
+                <span class="count-label">Temiz</span>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- MAIN CONTENT -->
+        <div class="result-main">
+
+            <!-- IMAGE PANEL -->
+            <div class="result-image-panel">
+                <div class="panel-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="2"/>
+                        <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Analiz Edilen Görsel
+                </div>
+                <div class="result-image-wrap">
+                    <img src="{{ url_for('uploaded_file', filename=result.image_name) }}"
+                         alt="Kargo görseli" class="result-image">
+                    {% if result.has_defect %}
+                    <div class="image-overlay-badge">Hasarlı</div>
+                    {% else %}
+                    <div class="image-overlay-badge image-overlay-ok">Temiz</div>
+                    {% endif %}
+                </div>
+                <div class="image-meta">
+                    <span class="meta-item">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        {{ filename }}
+                    </span>
+                    {% if result.demo %}
+                    <span class="meta-item meta-demo">⚠ Demo Mod</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- DETECTION PANEL -->
+            <div class="result-detections-panel">
+                <div class="panel-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Tespit Detayları
+                </div>
+
+                {% if result.detections %}
+                <div class="detections-list">
+                    {% for det in result.detections %}
+                    <div class="detection-item">
+                        <div class="detection-left">
+                            <div class="detection-dot {% if det.confidence > 85 %}dot-high{% elif det.confidence > 70 %}dot-medium{% else %}dot-low{% endif %}"></div>
+                            <div class="detection-info">
+                                <span class="detection-label">{{ det.label }}</span>
+                                <span class="detection-bbox">Bölge #{{ loop.index }} — Güven: %{{ det.confidence }}</span>
+                            </div>
+                        </div>
+                        <div class="detection-conf {% if det.confidence > 85 %}conf-high{% elif det.confidence > 70 %}conf-medium{% else %}conf-low{% endif %}">
+                            %{{ det.confidence }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="no-detections">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p>Herhangi bir hasar tespit edilmedi</p>
+                </div>
+                {% endif %}
+
+                <!-- SUMMARY -->
+                <div class="detection-summary">
+                    <div class="summary-row">
+                        <span>Analiz Durumu</span>
+                        <span class="{% if result.has_defect %}text-error{% else %}text-ok{% endif %}">
+                            {% if result.has_defect %}Hasarlı{% else %}Normal{% endif %}
+                        </span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Hasarlı Bölge Sayısı</span>
+                        <span>{{ result.total_defects }}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Model</span>
+                        <span>YOLOv26 {% if result.demo %}<em style="color:#856404">(Demo)</em>{% endif %}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-section">
+            <div class="action-title">
+                <h3>Ne yapmak istersiniz?</h3>
+                <p>Duruma göre aşağıdaki seçeneklerden birini tercih edin</p>
+            </div>
+            <div class="action-buttons">
+                <a href="/action/return" class="action-btn action-btn-return">
+                    <div class="action-btn-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <polyline points="1 4 1 10 7 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3.51 15a9 9 0 102.13-9.36L1 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="action-btn-text">
+                        <strong>İade Et</strong>
+                        <span>Hasarlı kargo için iade talebi oluştur</span>
+                    </div>
+                    <svg class="action-btn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+
+                <a href="/action/contact" class="action-btn action-btn-contact">
+                    <div class="action-btn-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="action-btn-text">
+                        <strong>İletişime Geç</strong>
+                        <span>Müşteri hizmetleriyle bağlantı kur</span>
+                    </div>
+                    <svg class="action-btn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Kargo Hata Tespiti - Fotoğraf Yükle{% endblock %}
+
+{% block content %}
+
+<!-- HERO BANNER -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-grid"></div>
+    </div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Yapay Zeka Destekli Analiz
+        </div>
+        <h1 class="hero-title">
+            Kargo Hasarını<br>
+            <span class="hero-highlight">Anında Tespit Et</span>
+        </h1>
+        <p class="hero-desc">
+            Kargo kutunuzun fotoğrafını yükleyin, gelişmiş yapay zeka modelimiz hasar ve deformasyonları saniyeler içinde analiz etsin.
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <span class="stat-num">%94</span>
+                <span class="stat-label">Doğruluk</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-num">&lt;3sn</span>
+                <span class="stat-label">Analiz Süresi</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-num">7/24</span>
+                <span class="stat-label">Erişim</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- UPLOAD SECTION -->
+<section class="upload-section">
+    <div class="upload-container">
+        <div class="upload-card">
+            <div class="upload-card-header">
+                <div class="upload-card-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2>Fotoğraf Yükle</h2>
+                <p>Kargo kutusunun net, iyi aydınlatılmış bir fotoğrafını yükleyin</p>
+            </div>
+
+            <form action="/upload" method="POST" enctype="multipart/form-data" id="uploadForm">
+                <div class="dropzone" id="dropzone">
+                    <input type="file" name="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,.bmp" hidden>
+                    
+                    <div class="dropzone-idle" id="dropzoneIdle">
+                        <div class="dropzone-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5"/>
+                                <circle cx="8.5" cy="8.5" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="dropzone-text">
+                            <p class="dropzone-main">Fotoğrafı buraya sürükleyin</p>
+                            <p class="dropzone-sub">veya tıklayarak seçin</p>
+                        </div>
+                        <div class="dropzone-formats">
+                            <span>JPG</span><span>PNG</span><span>WEBP</span><span>BMP</span>
+                            <span class="format-size">Maks. 16MB</span>
+                        </div>
+                    </div>
+
+                    <div class="dropzone-preview" id="dropzonePreview" style="display:none;">
+                        <img id="previewImg" src="" alt="Önizleme">
+                        <div class="preview-info">
+                            <span id="previewName" class="preview-name"></span>
+                            <span id="previewSize" class="preview-size"></span>
+                        </div>
+                        <button type="button" class="preview-remove" id="removeFile">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-analyze" id="analyzeBtn" disabled>
+                    <span class="btn-text">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                            <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Analizi Başlat
+                    </span>
+                    <span class="btn-loading" style="display:none;">
+                        <span class="spinner"></span>
+                        Analiz ediliyor...
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- HOW IT WORKS -->
+        <div class="how-it-works">
+            <h3>Nasıl Çalışır?</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <strong>Fotoğraf Yükle</strong>
+                        <p>Kargo kutusunun fotoğrafını sisteme yükleyin</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <strong>AI Analizi</strong>
+                        <p>Yapay zeka modelimiz hasarları tespit eder</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <strong>Sonuç & Aksiyon</strong>
+                        <p>Hasar raporunu görün, iade veya destek talebi açın</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+    <div class="features-inner">
+        <div class="feature-card">
+            <div class="feature-icon feature-icon-orange">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h4>Güvenli & Gizli</h4>
+            <p>Yüklediğiniz fotoğraflar yalnızca analiz için kullanılır</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon feature-icon-blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h4>Hızlı Sonuç</h4>
+            <p>3 saniyeden kısa sürede detaylı hasar raporu</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon feature-icon-green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 4L12 14.01l-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h4>Yüksek Doğruluk</h4>
+            <p>%94 doğruluk oranıyla profesyonel hasar tespiti</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
