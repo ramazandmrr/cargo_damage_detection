@@ -1,6 +1,6 @@
 # 📦 Kargo Hata Tespiti
 
-Yapay zeka destekli kargo kutusu hasar tespit sistemi. YOLOv8 modeli (`best.pt`) ile hasarlı kutuları tespit eder.
+Yapay zeka destekli kargo kutusu hasar tespit sistemi. YOLOv26 modeli (`best.pt`) ile hasarlı kutuları tespit eder.
 
 ---
 
